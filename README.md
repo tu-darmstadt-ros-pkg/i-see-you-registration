@@ -133,6 +133,14 @@ A robot that could not be registered gets no transform. The other robots are sti
 A passed check does not prove a registration; it only means it could not be disproved. Check the result in the
 viewer before accepting it.
 
+## Acknowledgements
+
+This package builds on
+[KISS-Matcher](https://github.com/MIT-SPARK/KISS-Matcher) (MIT) for global registration,
+[small_gicp](https://github.com/koide3/small_gicp) (MIT) for GICP refinement,
+[GTSAM](https://github.com/borglab/gtsam) (BSD) for pose-graph optimisation and
+[Iridescence](https://github.com/koide3/iridescence) (MIT) for the viewer.
+
 ## Citation
 
 ```bibtex
