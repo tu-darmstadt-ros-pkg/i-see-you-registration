@@ -1,0 +1,51 @@
+# Live registration: one point cloud topic per robot.
+#
+# Each scan must be gravity-aligned (z up), either because the topic already is
+# (e.g. the map or odometry frame of a LiDAR odometry) or because an IMU topic
+# is given, which is then averaged and used to level the scan. The robots have
+# to stand still while the scans are collected.
+
+robots:
+  robot_a:
+    topic: /robot_a/points
+    accumulate: 1.0            # seconds of messages to merge, 0 = a single message
+    # imu_topic: /robot_a/imu  # in the same frame as the cloud; omit if the cloud is level
+    # frame_id: robot_a/map    # TF frame to publish for; default: frame of the messages
+    bounding_box:              # approximate box around the robot, in the frame of the cloud
+      center: [-0.2, 0.0, -0.3]
+      size: [0.9, 0.6, 0.7]    # length, width, height [m]
+      # rpy: [0.0, 0.0, 0.0]   # only if the box is not aligned with the cloud frame [rad]
+
+  robot_b:
+    topic: /robot_b/points
+    accumulate: 1.0
+    bounding_box:
+      center: [0.0, 0.0, -0.25]
+      size: [0.7, 0.5, 0.5]
+
+# Robot whose frame becomes the parent of the published transforms.
+# Default: chosen by the registration.
+# reference: robot_a
+
+# Seconds to wait for the scans.
+timeout: 30.0
+
+# Additionally reject registrations in which a robot should see another one
+# but does not. Off by default: the bounding-box check needs nothing but the
+# boxes above, this check also relies on the settings below.
+mutual_observation_check: false
+#
+# Registration parameters, with their defaults:
+# registration:
+#   noise_bound: 0.3           # KISS-Matcher inlier threshold [m]
+#   min_inliers: 7             # pairwise registrations with fewer inliers are discarded
+#   box_overlap_margin: 0.05   # overlap of two robot boxes that is tolerated [m]
+#
+# With the mutual-observation check enabled, each robot may also set:
+#   sensor_pose:               # LiDAR in the frame of the cloud; default: at the origin
+#     xyz: [0.0, 0.0, 0.0]
+#     rpy: [0.0, 0.0, 0.0]
+#   fov:                       # in the LiDAR frame; default: what the scan covers
+#     azimuth: [-180, 180]     # [deg]
+#     elevation: [-7, 52]      # [deg]
+#     range: [0.1, 40.0]       # [m]

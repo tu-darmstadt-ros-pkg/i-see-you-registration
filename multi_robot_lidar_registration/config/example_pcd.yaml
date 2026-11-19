@@ -1,0 +1,24 @@
+# Offline registration from PCD files. Relative paths are resolved against
+# the directory of this file.
+#
+# A scan is levelled if the acceleration measured at rest is known: either
+# `gravity` below, or a file next to the PCD with the same name and the
+# extension `.gravity` that contains "ax ay az". This is the vector an IMU
+# reports when standing still; it points up, e.g. [0, 0, 9.81] for a level
+# sensor. Without it, the PCD is taken to be gravity-aligned (z up) already.
+
+robots:
+  robot_a:
+    pcd: scans/robot_a.pcd
+    # gravity: [0.12, -0.03, 9.79]   # acceleration at rest, in the frame of the PCD
+    bounding_box:
+      center: [-0.2, 0.0, -0.3]
+      size: [0.9, 0.6, 0.7]
+
+  robot_b:
+    pcd: scans/robot_b.pcd
+    bounding_box:
+      center: [0.0, 0.0, -0.25]
+      size: [0.7, 0.5, 0.5]
+
+mutual_observation_check: false

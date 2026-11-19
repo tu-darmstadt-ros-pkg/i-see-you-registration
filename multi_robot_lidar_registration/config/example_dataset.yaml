@@ -1,0 +1,6 @@
+# One snapshot of the I See You dataset. Scans (cloud_1.pcd), gravity vectors,
+# robot boxes and fields of view of all robots are read from the snapshot folder.
+
+snapshot: /path/to/dataset/snapshots/lab/2026-05-21_10-45-56
+
+mutual_observation_check: true
