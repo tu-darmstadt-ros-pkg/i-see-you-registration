@@ -4,7 +4,7 @@ Jonathan Lichtenfeld, Oskar von Stryk — SIM Group, Technical University of Dar
 
 IEEE International Symposium on Safety, Security, and Rescue Robotics (SSRR) 2026
 
-**Project page:** https://tu-darmstadt-ros-pkg.github.io/i-see-you-registration
+**Paper:** https://arxiv.org/abs/2611.26276 · **Project page:** https://tu-darmstadt-ros-pkg.github.io/i-see-you-registration
 
 <p align="center">
   <img src="docs/static/teaser.jpg" width="450" alt="Four heterogeneous UGVs at a common staging area and their LiDAR scans aligned by our method">
